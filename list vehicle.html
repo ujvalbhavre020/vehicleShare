@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Your Vehicle - VehicleShare</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="style1.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html" class="brand-link">
+                    <i class="fas fa-car brand-icon"></i>
+                    <span class="brand-text">VehicleShare</span>
+                </a>
+            </div>
+
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="Book vehicle.html" class="nav-link">Book Vehicles</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="FAQ.html" class="nav-link">FAQ</a>
+            </div>
+
+            <div class="nav-auth">
+               
+            </div>
+
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars" id="mobile-menu-icon"></i>
+            </div>
+        </div>
+
+        <div class="mobile-menu" id="mobile-menu">
+            <div class="mobile-menu-content">
+                <a href="index.html" class="mobile-nav-link">Home</a>
+                <a href="Book vehicle.html" class="mobile-nav-link">Book Vehicles</a>
+                <a href="about.html" class="mobile-nav-link">About</a>
+                <a href="contact.html" class="mobile-nav-link">Contact</a>
+                <a href="FAQ.html" class="nav-link">FAQ</a>
+                <div class="mobile-auth">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1 class="page-title">List Your Vehicle</h1>
+            <p class="page-description">Start earning by sharing your vehicle</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="content-section">
+        <div class="container">
+            <div class="list-vehicle-container">
+                <!-- Progress Steps -->
+                <div class="progress-steps">
+                    <div class="step-item active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Vehicle Details</div>
+                    </div>
+                    <div class="step-item" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Photos & Features</div>
+                    </div>
+                    <div class="step-item" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Pricing & Availability</div>
+                    </div>
+                    <div class="step-item" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Review & Submit</div>
+                    </div>
+                </div>
+
+                <!-- Form Container -->
+                <div class="form-container-main">
+                    <form id="list-vehicle-form" class="list-vehicle-form">
+                        <!-- Step 1: Vehicle Details -->
+                        <div class="form-step active" id="step-1">
+                            <div class="card">
+                                <h3 class="card-title">Vehicle Information</h3>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Vehicle Type</label>
+                                        <select class="form-input" id="vehicleType" required>
+                                            <option value="">Select vehicle type</option>
+                                            <option value="car">Car</option>
+                                            <option value="bike">Bike/Scooter</option>
+                                            <option value="van">Van</option>
+                                            <option value="tempo">Tempo Traveller</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Make</label>
+                                        <input type="text" class="form-input" id="make" placeholder="e.g., Toyota" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Model</label>
+                                        <input type="text" class="form-input" id="model" placeholder="e.g., Camry" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Year</label>
+                                        <select class="form-input" id="year" required>
+                                            <option value="">Select year</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Color</label>
+                                        <input type="text" class="form-input" id="color" placeholder="e.g., White" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">License Plate</label>
+                                        <input type="text" class="form-input" id="licensePlate" placeholder="e.g., ABC-1234" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Fuel Type</label>
+                                        <select class="form-input" id="fuelType" required>
+                                            <option value="">Select fuel type</option>
+                                            <option value="petrol">Petrol</option>
+                                            <option value="diesel">Diesel</option>
+                                            <option value="electric">Electric</option>
+                                            <option value="hybrid">Hybrid</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Transmission</label>
+                                        <select class="form-input" id="transmission" required>
+                                            <option value="">Select transmission</option>
+                                            <option value="manual">Manual</option>
+                                            <option value="automatic">Automatic</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Seating Capacity</label>
+                                    <select class="form-input" id="seats" required>
+                                        <option value="">Select seating capacity</option>
+                                        <option value="2">2 Seats</option>
+                                        <option value="4">4 Seats</option>
+                                        <option value="5">5 Seats</option>
+                                        <option value="7">7 Seats</option>
+                                        <option value="8">8 Seats</option>
+                                        <option value="12">12 Seats</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-navigation">
+                                <button type="button" class="btn btn-primary" onclick="nextStep()">Next Step</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Photos & Features -->
+                        <div class="form-step" id="step-2">
+                            <div class="card">
+                                <h3 class="card-title">Vehicle Photos</h3>
+                                <p class="card-description">Add high-quality photos to attract more renters</p>
+                                
+                                <div class="photo-upload-area">
+                                    <div class="upload-zone" id="upload-zone">
+                                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                        <h4>Drag & drop photos here</h4>
+                                        <p>or click to browse</p>
+                                        <input type="file" id="photo-input" multiple accept="image/*" style="display: none;">
+                                    </div>
+                                    <div class="photo-preview" id="photo-preview"></div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <h3 class="card-title">Vehicle Features</h3>
+                                <div class="features-grid">
+                                    <div class="feature-item">
+                                        <input type="checkbox" id="ac" name="features" value="AC">
+                                        <label for="ac">Air Conditioning</label>
+                                    </div>
+                                    <div class="feature-item">
+                                        <input type="checkbox" id="gps" name="features" value="GPS">
+                                        <label for="gps">GPS Navigation</label>
+                                    </div>
+                                    <div class="feature-item">
+                                        <input type="checkbox" id="bluetooth" name="features" value="Bluetooth">
+                                        <label for="bluetooth">Bluetooth</label>
+                                    </div>
+                                    <div class="feature-item">
+                                        <input type="checkbox" id="usb" name="features" value="USB">
+                                        <label for="usb">USB Charging</label>
+                                    </div>
+                                    <div class="feature-item">
+                                        <input type="checkbox" id="sunroof" name="features" value="Sunroof">
+                                        <label for="sunroof">Sunroof</label>
+                                    </div>
+                                    <div class="feature-item">
+                                        <input type="checkbox" id="leather" name="features" value="Leather Seats">
+                                        <label for="leather">Leather Seats</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-navigation">
+                                <button type="button" class="btn btn-outline" onclick="prevStep()">Previous</button>
+                                <button type="button" class="btn btn-primary" onclick="nextStep()">Next Step</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Pricing & Availability -->
+                        <div class="form-step" id="step-3">
+                            <div class="card">
+                                <h3 class="card-title">Pricing</h3>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Daily Rate ($)</label>
+                                        <input type="number" class="form-input" id="dailyRate" placeholder="45" min="1" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Weekly Rate ($)</label>
+                                        <input type="number" class="form-input" id="weeklyRate" placeholder="280" min="1">
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Monthly Rate ($)</label>
+                                        <input type="number" class="form-input" id="monthlyRate" placeholder="1000" min="1">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Security Deposit ($)</label>
+                                        <input type="number" class="form-input" id="deposit" placeholder="200" min="0" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <h3 class="card-title">Location & Availability</h3>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Pickup Location</label>
+                                    <input type="text" class="form-input" id="location" placeholder="Enter address or area" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Availability</label>
+                                    <div class="availability-options">
+                                        <div class="availability-item">
+                                            <input type="radio" id="always" name="availability" value="always" checked>
+                                            <label for="always">Always Available</label>
+                                        </div>
+                                        <div class="availability-item">
+                                            <input type="radio" id="weekdays" name="availability" value="weekdays">
+                                            <label for="weekdays">Weekdays Only</label>
+                                        </div>
+                                        <div class="availability-item">
+                                            <input type="radio" id="weekends" name="availability" value="weekends">
+                                            <label for="weekends">Weekends Only</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Additional Instructions</label>
+                                    <textarea class="form-input" id="instructions" rows="3" placeholder="Any special instructions for renters..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-navigation">
+                                <button type="button" class="btn btn-outline" onclick="prevStep()">Previous</button>
+                                <button type="button" class="btn btn-primary" onclick="nextStep()">Review</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Review & Submit -->
+                        <div class="form-step" id="step-4">
+                            <div class="card">
+                                <h3 class="card-title">Review Your Listing</h3>
+                                <div class="review-summary" id="review-summary">
+                                    <!-- Summary will be populated by JavaScript -->
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <h3 class="card-title">Terms & Conditions</h3>
+                                <div class="terms-content">
+                                    <div class="form-checkbox">
+                                        <input type="checkbox" id="terms-agree" required>
+                                        <label for="terms-agree">
+                                            I agree to the <a href="terms.html" class="form-link">Terms of Service</a> 
+                                            and <a href="privacy.html" class="form-link">Privacy Policy</a>
+                                        </label>
+                                    </div>
+                                    <div class="form-checkbox">
+                                        <input type="checkbox" id="insurance-agree" required>
+                                        <label for="insurance-agree">
+                                            I confirm that my vehicle has valid insurance and registration
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-navigation">
+                                <button type="button" class="btn btn-outline" onclick="prevStep()">Previous</button>
+                                <button type="submit" class="btn btn-primary">List My Vehicle</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="listing-sidebar">
+                    <div class="card">
+                        <h3 class="card-title">Why List with VehicleShare?</h3>
+                        <div class="benefits-list">
+                            <div class="benefit-item">
+                                <i class="fas fa-dollar-sign benefit-icon"></i>
+                                <div>
+                                    <h4>Earn Extra Income</h4>
+                                    <p>Make up to $1,200+ per month</p>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-shield-alt benefit-icon"></i>
+                                <div>
+                                    <h4>$1M Insurance Coverage</h4>
+                                    <p>Your vehicle is protected</p>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-users benefit-icon"></i>
+                                <div>
+                                    <h4>Verified Renters</h4>
+                                    <p>All renters are background checked</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">Need Help?</h3>
+                        <p>Our support team is here to help you get started.</p>
+                        <a href="contact.html" class="btn btn-outline w-full">Contact Support</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-car footer-brand-icon"></i>
+                        <span class="footer-brand-text">VehicleShare</span>
+                    </div>
+                    <p class="footer-description">
+                        The ultimate platform to rent or share vehicles. Safe, reliable, and convenient.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="Book vehicle.html">Book Vehicles</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="FAQ.html">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="trems.html">Terms & Conditions</a></li>
+                        <li><a href="privacay.html">Privacy Policy</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Contact Info</h3>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope contact-icon"></i>
+                            <span>ujvalbhavre99@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone contact-icon"></i>
+                            <span>91+ 8128860779</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt contact-icon"></i>
+                            <span>123 Main St, City, State</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 VehicleShare. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="list vehicle.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

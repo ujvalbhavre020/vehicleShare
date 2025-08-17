@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - VehicleShare</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-card">
+            <!-- Header -->
+            <div class="form-header">
+                <a href="index.html" class="brand-link" style="display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; text-decoration: none;">
+                    <i class="fas fa-car" style="font-size: 2.5rem; color: #000000; margin-right: 0.5rem;"></i>
+                    <span style="font-size: 1.875rem; font-weight: bold; color: #000000;">Vehicle Share</span>
+                </a>
+                
+                <p style="color: #6b7280;">Sign in to your account</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" style="display: flex; flex-direction: column; gap: 1rem;">
+                <div class="form-group">
+                    <label class="form-label" for="email">Email address</label>
+                    <div style="position: relative;">
+                        <i class="fas fa-envelope" style="position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: #9ca3af;"></i>
+                        <input type="email" id="email" class="form-input" placeholder="Enter your email" style="padding-left: 2.5rem;" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <div style="position: relative;">
+                        <i class="fas fa-lock" style="position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: #9ca3af;"></i>
+                        <input type="password" id="password" class="form-input" placeholder="Enter your password" style="padding-left: 2.5rem; padding-right: 2.5rem;" required>
+                        <button type="button" id="toggle-password" style="position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: #9ca3af; cursor: pointer;">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="remember" style="margin-right: 0.5rem;">
+                        <label for="remember" style="font-size: 0.875rem;">Remember me</label>
+                    </div>
+                    <a href="forgot-password.html" class="form-link" style="font-size: 0.875rem;">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; justify-content: center;">
+                    login
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <p style="font-size: 0.875rem; color: #6b7280;">
+                    Don't have an account? 
+                    <a href="ragister.html" class="form-link" style="font-weight: 500;">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div style="text-align: center; font-size: 0.75rem; color: #6b7280; padding: 1rem;">
+        <p>
+            By signing in, you agree to our 
+            <a href="terms.html" class="form-link">Terms of Service</a> 
+            and 
+            <a href="privacy.html" class="form-link">Privacy Policy</a>
+        </p>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

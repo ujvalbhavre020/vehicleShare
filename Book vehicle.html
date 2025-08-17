@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Vehicles - VehicleShare</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html" class="brand-link">
+                    <i class="fas fa-car brand-icon"></i>
+                    <span class="brand-text">VehicleShare</span>
+                </a>
+            </div>
+
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="list vehicle.html" class="nav-link">List Your Vehicle</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="FAQ.html" class="nav-link">FAQ</a>
+            </div>
+
+            <div class="nav-auth">
+                
+            </div>
+
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars" id="mobile-menu-icon"></i>
+            </div>
+        </div>
+
+        <div class="mobile-menu" id="mobile-menu">
+            <div class="mobile-menu-content">
+                <a href="index.html" class="mobile-nav-link">Home</a>
+                <a href="list vehicle.html" class="mobile-nav-link">List Your Vehicle</a>
+                <a href="about.html" class="mobile-nav-link">About</a>
+                <a href="contact.html" class="mobile-nav-link">Contact</a>
+                <a href="FAQ.html" class="nav-link">FAQ</a>
+                <div class="mobile-auth">
+                   
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1 class="page-title">Book Vehicles</h1>
+            <p class="page-description">Find the perfect vehicle for your needs</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="content-section">
+        <div class="container">
+            <!-- Filters -->
+            <div class="filters">
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label class="form-label">Search</label>
+                        <div class="search-input">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" class="filter-input" placeholder="Search vehicles..." id="search-input">
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label">Vehicle Type</label>
+                        <select class="filter-input" id="type-filter">
+                            <option value="all">All Types</option>
+                            <option value="car">Cars</option>
+                            <option value="bike">Bikes & Scooters</option>
+                            <option value="van">Vans</option>
+                            <option value="tempo">Tempo Travellers</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label">Price Range</label>
+                        <select class="filter-input" id="price-filter">
+                            <option value="all">All Prices</option>
+                            <option value="0-25">$0 - $25</option>
+                            <option value="25-50">$25 - $50</option>
+                            <option value="50-100">$50 - $100</option>
+                            <option value="100+">$100+</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label">Sort By</label>
+                        <select class="filter-input" id="sort-filter">
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Highest Rated</option>
+                            <option value="newest">Newest First</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label">View</label>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn btn-primary" id="grid-view">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Count -->
+            <div class="results-header">
+                <p class="results-count" id="results-count">Loading vehicles...</p>
+                <button class="btn btn-outline" onclick="clearFilters()">Clear Filters</button>
+            </div>
+
+            <!-- Vehicle Grid -->
+            <div class="vehicle-grid" id="vehicle-grid">
+                <!-- Vehicles will be loaded here by JavaScript -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state hidden" id="empty-state">
+                <i class="fas fa-search empty-icon"></i>
+                <h3>No vehicles found</h3>
+                <p>Try adjusting your search criteria or browse all vehicles</p>
+                <button class="btn btn-primary mt-4" onclick="clearFilters()">Clear Filters</button>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading-state" id="loading-state">
+                <i class="fas fa-spinner fa-spin loading-icon"></i>
+                <p>Loading vehicles...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-car footer-brand-icon"></i>
+                        <span class="footer-brand-text">VehicleShare</span>
+                    </div>
+                    <p class="footer-description">
+                        The ultimate platform to rent or share vehicles. Safe, reliable, and convenient.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="Book vehicle.html">Book Vehicles</a></li>
+                        <li><a href="list vehicle.html">List Your Vehicle</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="FAQ.html">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="trems.html">Terms & Conditions</a></li>
+                        <li><a href="privacay.html">Privacy Policy</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Contact Info</h3>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope contact-icon"></i>
+                            <span>ujvalbhavre99@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone contact-icon"></i>
+                            <span>91+ 8128860779</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt contact-icon"></i>
+                            <span>123 Main St, City, State</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 VehicleShare. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="Book.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

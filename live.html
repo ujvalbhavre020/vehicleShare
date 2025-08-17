@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Chat - VehicleShare Support</title>
+    <meta name="description" content="Get instant support from VehicleShare customer service team through our live chat system.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-bg': '#ffffff',           // White background
+                        'brand-section': '#f8f9fa',      // Light gray sections
+                        'brand-primary': '#000000',      // Black (buttons/links/CTAs)
+                        'brand-text': '#000000',         // Black (main text)
+                        'brand-subtext': '#6b7280'       // Gray (subtext/icons)
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom scrollbar */
+        .chat-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .chat-scroll::-webkit-scrollbar-track {
+            background: #f8f9fa;
+        }
+        
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #000000;
+            border-radius: 3px;
+        }
+        
+        .chat-scroll::-webkit-scrollbar-thumb:hover {
+            background: #333333;
+        }
+        
+        /* Message animations */
+        @keyframes messageSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .message-animate {
+            animation: messageSlideIn 0.3s ease-out;
+        }
+        
+        /* Typing indicator animation */
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .typing-dot {
+            animation: typing 1.4s infinite;
+            background-color: #6b7280;
+        }
+        
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        /* Online status pulse */
+        @keyframes pulse-online {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        
+        .online-pulse {
+            animation: pulse-online 2s infinite;
+        }
+        
+        /* File upload area */
+        .file-drop-area {
+            transition: all 0.3s ease;
+            border-color: #6b7280;
+        }
+        
+        .file-drop-area.drag-over {
+            background-color: rgba(0, 0, 0, 0.05);
+            border-color: #000000;
+        }
+        
+        /* Message status indicators */
+        .message-status {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+        
+        /* Custom button hover effects */
+        .btn-primary {
+            background-color: #000000;
+            color: #ffffff;
+        }
+        
+        .btn-primary:hover {
+            background-color: #333333;
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: #000000;
+            border: 1px solid #000000;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #000000;
+            color: #ffffff;
+        }
+        
+        /* Quick reply buttons */
+        .quick-reply {
+            background-color: transparent;
+            color: #000000;
+            border: 1px solid #d1d5db;
+        }
+        
+        .quick-reply:hover {
+            background-color: #000000;
+            color: #ffffff;
+            border-color: #000000;
+        }
+        
+        /* User message bubbles */
+        .user-message {
+            background-color: #000000;
+            color: #ffffff;
+        }
+        
+        /* Agent message bubbles */
+        .agent-message {
+            background-color: #f8f9fa;
+            color: #000000;
+            border: 1px solid #e5e7eb;
+        }
+        
+        /* Shadow effects */
+        .shadow-custom {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .shadow-custom-lg {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-brand-bg text-brand-text font-sans">
+    <!-- Header -->
+    <header class="bg-brand-bg border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo and Back Button -->
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="text-brand-subtext hover:text-brand-primary transition-colors duration-300">
+                        <i class="fas fa-arrow-left text-xl"></i>
+                    </a>
+                    <div class="flex items-center">
+                        <h1 class="text-xl font-bold text-brand-primary">
+                            <i class="fas fa-car mr-2"></i>VehicleShare
+                        </h1>
+                        <span class="ml-3 text-brand-subtext">Live Support</span>
+                    </div>
+                </div>
+                
+                <!-- Chat Status -->
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-3 h-3 bg-green-500 rounded-full online-pulse"></div>
+                        <span class="text-sm text-brand-subtext">Support Online</span>
+                    </div>
+                    <button id="minimize-chat" class="text-brand-subtext hover:text-brand-primary transition-colors duration-300 md:hidden">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto h-screen flex">
+        <!-- Sidebar - Agent Info & Chat Options -->
+        <div class="w-80 bg-brand-section border-r border-gray-200 hidden lg:block">
+            <div class="p-6">
+                <!-- Agent Profile -->
+                <div class="bg-brand-bg rounded-lg p-4 mb-6 border border-gray-200 shadow-custom">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="relative">
+                           
+                            <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white"></div>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-brand-text">Sarah Johnson</h3>
+                            <p class="text-sm text-brand-subtext">Senior Support Agent</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center text-brand-subtext">
+                            <i class="fas fa-clock mr-2 text-brand-primary"></i>
+                            <span>Response time: ~2 minutes</span>
+                        </div>
+                        <div class="flex items-center text-brand-subtext">
+                            <i class="fas fa-star mr-2 text-brand-primary"></i>
+                            <span>Rating: 4.9/5 (234 reviews)</span>
+                        </div>
+                        <div class="flex items-center text-brand-subtext">
+                            <i class="fas fa-language mr-2 text-brand-primary"></i>
+                            <span>Languages: English, Spanish</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="mb-6">
+                    <h4 class="font-semibold mb-3 text-brand-text">Quick Actions</h4>
+                    <div class="space-y-2">
+                        <button class="w-full text-left p-3 bg-brand-bg rounded-lg hover:bg-gray-50 transition-colors duration-300 flex items-center border border-gray-200">
+                            <i class="fas fa-calendar-alt mr-3 text-brand-primary"></i>
+                            <span class="text-sm text-brand-text">Book a Vehicle</span>
+                        </button>
+                        <button class="w-full text-left p-3 bg-brand-bg rounded-lg hover:bg-gray-50 transition-colors duration-300 flex items-center border border-gray-200">
+                            <i class="fas fa-file-invoice mr-3 text-brand-primary"></i>
+                            <span class="text-sm text-brand-text">View My Bookings</span>
+                        </button>
+                        <button class="w-full text-left p-3 bg-brand-bg rounded-lg hover:bg-gray-50 transition-colors duration-300 flex items-center border border-gray-200">
+                            <i class="fas fa-question-circle mr-3 text-brand-primary"></i>
+                            <span class="text-sm text-brand-text">FAQ</span>
+                        </button>
+                        <button class="w-full text-left p-3 bg-brand-bg rounded-lg hover:bg-gray-50 transition-colors duration-300 flex items-center border border-gray-200">
+                            <i class="fas fa-phone mr-3 text-brand-primary"></i>
+                            <span class="text-sm text-brand-text">Request Callback</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat History -->
+                <div>
+                    <h4 class="font-semibold mb-3 text-brand-text">Recent Chats</h4>
+                    <div class="space-y-2">
+                        <div class="p-3 bg-brand-bg rounded-lg cursor-pointer hover:bg-gray-50 transition-colors duration-300 border border-gray-200">
+                            <div class="flex justify-between items-start mb-1">
+                                <span class="text-sm font-medium text-brand-text">Booking Issue</span>
+                                <span class="text-xs text-brand-subtext">2 days ago</span>
+                            </div>
+                            <p class="text-xs text-brand-subtext">Help with vehicle availability...</p>
+                        </div>
+                        <div class="p-3 bg-brand-bg rounded-lg cursor-pointer hover:bg-gray-50 transition-colors duration-300 border border-gray-200">
+                            <div class="flex justify-between items-start mb-1">
+                                <span class="text-sm font-medium text-brand-text">Payment Question</span>
+                                <span class="text-xs text-brand-subtext">1 week ago</span>
+                            </div>
+                            <p class="text-xs text-brand-subtext">Refund process inquiry...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="flex-1 flex flex-col">
+            <!-- Chat Header -->
+            <div class="bg-brand-section border-b border-gray-200 p-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        
+                        <div>
+                            <h3 class="font-semibold text-brand-text">Live Support Chat</h3>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                <span class="text-sm text-brand-subtext">Sarah is online</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button id="attach-file" class="p-2 text-brand-subtext hover:text-brand-primary transition-colors duration-300">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                        <button id="emoji-btn" class="p-2 text-brand-subtext hover:text-brand-primary transition-colors duration-300">
+                            <i class="fas fa-smile"></i>
+                        </button>
+                        <button id="chat-settings" class="p-2 text-brand-subtext hover:text-brand-primary transition-colors duration-300">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Area -->
+            <div id="messages-container" class="flex-1 overflow-y-auto chat-scroll p-4 space-y-4 bg-white">
+                <!-- Welcome Message -->
+                <div class="flex items-start space-x-3 message-animate">
+                    <img src="" alt="Agent" class="w-8 h-8 rounded-full flex-shrink-0 border border-gray-200">
+                    <div class="flex-1">
+                        <div class="agent-message rounded-lg p-3 max-w-md">
+                            <p class="text-sm">Hello! Welcome to VehicleShare support. I'm Sarah, and I'm here to help you with any questions about our vehicle rental services. How can I assist you today?</p>
+                        </div>
+                        <div class="flex items-center space-x-2 mt-1">
+                            <span class="text-xs text-brand-subtext">Sarah • 2:34 PM</span>
+                            <i class="fas fa-check-double text-brand-primary text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Reply Suggestions -->
+                <div class="flex flex-wrap gap-2 ml-11">
+                    <button class="quick-reply px-3 py-1 rounded-full text-sm transition-colors duration-300">
+                        I need help with booking
+                    </button>
+                    <button class="quick-reply px-3 py-1 rounded-full text-sm transition-colors duration-300">
+                        Check vehicle availability
+                    </button>
+                    <button class="quick-reply px-3 py-1 rounded-full text-sm transition-colors duration-300">
+                        Pricing information
+                    </button>
+                </div>
+
+                <!-- Typing Indicator (Hidden by default) -->
+                <div id="typing-indicator" class="flex items-start space-x-3 hidden">
+                    <img src="/placeholder.svg?height=32&width=32" alt="Agent" class="w-8 h-8 rounded-full flex-shrink-0 border border-gray-200">
+                    <div class="agent-message rounded-lg p-3">
+                        <div class="flex space-x-1">
+                            <div class="w-2 h-2 rounded-full typing-dot"></div>
+                            <div class="w-2 h-2 rounded-full typing-dot"></div>
+                            <div class="w-2 h-2 rounded-full typing-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- File Upload Area (Hidden by default) -->
+            <div id="file-upload-area" class="hidden border-t border-gray-200 p-4 bg-white">
+                <div class="file-drop-area border-2 border-dashed rounded-lg p-6 text-center">
+                    <i class="fas fa-cloud-upload-alt text-3xl text-brand-subtext mb-2"></i>
+                    <p class="text-brand-subtext">Drag and drop files here or click to browse</p>
+                    <input type="file" id="file-input" class="hidden" multiple accept="image/*,.pdf,.doc,.docx">
+                    <button onclick="document.getElementById('file-input').click()" class="mt-2 btn-primary px-4 py-2 rounded-lg transition-colors duration-300">
+                        Choose Files
+                    </button>
+                </div>
+            </div>
+
+            <!-- Message Input Area -->
+            <div class="border-t border-gray-200 p-4 bg-white">
+                <div class="flex items-end space-x-3">
+                    <div class="flex-1">
+                        <textarea 
+                            id="message-input" 
+                            placeholder="Type your message here..." 
+                            class="w-full bg-white text-brand-text border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary resize-none placeholder-brand-subtext"
+                            rows="1"
+                        ></textarea>
+                    </div>
+                    <button 
+                        id="send-button" 
+                        class="btn-primary p-3 rounded-lg transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                        disabled
+                    >
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="flex items-center justify-between mt-2 text-xs text-brand-subtext">
+                    <span>Press Enter to send, Shift+Enter for new line</span>
+                    <span id="char-count">0/1000</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emoji Picker Modal (Hidden by default) -->
+    <div id="emoji-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg p-6 max-w-sm w-full mx-4 border border-gray-200 shadow-custom-lg">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-semibold text-brand-text">Choose Emoji</h3>
+                <button id="close-emoji" class="text-brand-subtext hover:text-brand-primary">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="grid grid-cols-8 gap-2 text-xl">
+                <button class="emoji-btn hover:bg-gray-100 p-2 rounded transition-colors duration-200">😀</button>
+                <button class="emoji-btn hover:bg-gray-100 p-2 rounded transition-colors duration-200">😊</button>
+                <button class="emoji-btn hover:bg-gray-100 p-2 rounded transition-colors duration-200">😂</button>
+                <button class="emoji-btn hover:bg-gray-100 p-2 rounded transition-colors duration-200">🤔</button>
+                <button class="emoji-btn hover:bg-gray-100 p-2 rounded transition-colors duration-200">👍</button>
+                <button class="emoji-btn hover:bg-gray-100 p-2 rounded transition-colors duration-200">👎</button>
+                <button class="emoji-btn hover:bg-gray-100 p-2 rounded transition-colors duration-200">❤️</button>
+                <button class="emoji-btn hover:bg-gray-100 p-2 rounded transition-colors duration-200">🚗</button>
+                <button class="emoji-btn hover:bg-gray-100 p-2 rounded transition-colors duration-200">✅</button>
+                <button class="emoji-btn hover:bg-gray-100 p-2 rounded transition-colors duration-200">❌</button>
+                <button class="emoji-btn hover:bg-gray-100 p-2 rounded transition-colors duration-200">⭐</button>
+                <button class="emoji-btn hover:bg-gray-100 p-2 rounded transition-colors duration-200">🔥</button>
+                <button class="emoji-btn hover:bg-gray-100 p-2 rounded transition-colors duration-200">💯</button>
+                <button class="emoji-btn hover:bg-gray-100 p-2 rounded transition-colors duration-200">🎉</button>
+                <button class="emoji-btn hover:bg-gray-100 p-2 rounded transition-colors duration-200">🙏</button>
+                <button class="emoji-btn hover:bg-gray-100 p-2 rounded transition-colors duration-200">💪</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const messageInput = document.getElementById('message-input');
+        const sendButton = document.getElementById('send-button');
+        const messagesContainer = document.getElementById('messages-container');
+        const typingIndicator = document.getElementById('typing-indicator');
+        const charCount = document.getElementById('char-count');
+        const fileUploadArea = document.getElementById('file-upload-area');
+        const attachFileBtn = document.getElementById('attach-file');
+        const emojiBtn = document.getElementById('emoji-btn');
+        const emojiModal = document.getElementById('emoji-modal');
+        const closeEmojiBtn = document.getElementById('close-emoji');
+        const fileInput = document.getElementById('file-input');
+
+        // Message counter
+        let messageCount = 0;
+
+        // Auto-resize textarea
+        messageInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = this.scrollHeight + 'px';
+            
+            // Update character count
+            const count = this.value.length;
+            charCount.textContent = `${count}/1000`;
+            
+            // Enable/disable send button
+            sendButton.disabled = count === 0 || count > 1000;
+            
+            // Show typing indicator to agent (simulation)
+            if (count > 0) {
+                // In a real implementation, this would send a typing event to the server
+                console.log('User is typing...');
+            }
+        });
+
+        // Send message function
+        function sendMessage(text) {
+            if (!text.trim()) return;
+
+            // Create user message
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'flex items-start space-x-3 justify-end message-animate';
+            messageDiv.innerHTML = `
+                <div class="flex-1 flex flex-col items-end">
+                    <div class="user-message rounded-lg p-3 max-w-md">
+                        <p class="text-sm">${text}</p>
+                    </div>
+                    <div class="flex items-center space-x-2 mt-1">
+                        <i class="fas fa-check text-brand-subtext text-xs"></i>
+                        <span class="text-xs text-brand-subtext">You • ${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                    </div>
+                </div>
+                <img src="/placeholder.svg?height=32&width=32" alt="You" class="w-8 h-8 rounded-full flex-shrink-0 border border-gray-200">
+            `;
+
+            messagesContainer.appendChild(messageDiv);
+            scrollToBottom();
+
+            // Clear input
+            messageInput.value = '';
+            messageInput.style.height = 'auto';
+            charCount.textContent = '0/1000';
+            sendButton.disabled = true;
+
+            // Show typing indicator
+            showTypingIndicator();
+
+            // Simulate agent response
+            setTimeout(() => {
+                hideTypingIndicator();
+                sendAgentResponse(text);
+            }, 1500 + Math.random() * 2000);
+        }
+
+        // Agent response simulation
+        function sendAgentResponse(userMessage) {
+            const responses = [
+                "Thank you for your message! I'd be happy to help you with that. Let me check our available options for you.",
+                "I understand your concern. Let me look into this right away and provide you with the best solution.",
+                "Great question! Based on your needs, I can recommend several vehicles that would be perfect for your trip.",
+                "I see you're interested in our services. Let me share some information that might be helpful for your decision.",
+                "Thanks for reaching out! I'll make sure to address all your questions thoroughly."
+            ];
+
+            const response = responses[Math.floor(Math.random() * responses.length)];
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'flex items-start space-x-3 message-animate';
+            messageDiv.innerHTML = `
+                <img src="/placeholder.svg?height=32&width=32" alt="Agent" class="w-8 h-8 rounded-full flex-shrink-0 border border-gray-200">
+                <div class="flex-1">
+                    <div class="agent-message rounded-lg p-3 max-w-md">
+                        <p class="text-sm">${response}</p>
+                    </div>
+                    <div class="flex items-center space-x-2 mt-1">
+                        <span class="text-xs text-brand-subtext">Sarah • ${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                        <i class="fas fa-check-double text-brand-primary text-xs"></i>
+                    </div>
+                </div>
+            `;
+
+            messagesContainer.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        // Show/hide typing indicator
+        function showTypingIndicator() {
+            typingIndicator.classList.remove('hidden');
+            scrollToBottom();
+        }
+
+        function hideTypingIndicator() {
+            typingIndicator.classList.add('hidden');
+        }
+
+        // Scroll to bottom
+        function scrollToBottom() {
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // Event listeners
+        sendButton.addEventListener('click', () => {
+            sendMessage(messageInput.value);
+        });
+
+        messageInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage(messageInput.value);
+            }
+        });
+
+        // Quick reply buttons
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('quick-reply')) {
+                sendMessage(e.target.textContent);
+                // Hide quick replies after use
+                e.target.parentElement.style.display = 'none';
+            }
+        });
+
+        // File attachment
+        attachFileBtn.addEventListener('click', () => {
+            fileUploadArea.classList.toggle('hidden');
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            files.forEach(file => {
+                // Simulate file upload
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'flex items-start space-x-3 justify-end message-animate';
+                messageDiv.innerHTML = `
+                    <div class="flex-1 flex flex-col items-end">
+                        <div class="user-message rounded-lg p-3 max-w-md">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-file text-white"></i>
+                                <span class="text-sm text-white">${file.name}</span>
+                            </div>
+                            <div class="text-xs text-gray-300 mt-1">${(file.size / 1024).toFixed(1)} KB</div>
+                        </div>
+                        <div class="flex items-center space-x-2 mt-1">
+                            <i class="fas fa-check text-brand-subtext text-xs"></i>
+                            <span class="text-xs text-brand-subtext">You • ${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                        </div>
+                    </div>
+                    <img src="/placeholder.svg?height=32&width=32" alt="You" class="w-8 h-8 rounded-full flex-shrink-0 border border-gray-200">
+                `;
+                messagesContainer.appendChild(messageDiv);
+                scrollToBottom();
+            });
+            fileUploadArea.classList.add('hidden');
+            fileInput.value = '';
+        });
+
+        // Emoji picker
+        emojiBtn.addEventListener('click', () => {
+            emojiModal.classList.remove('hidden');
+        });
+
+        closeEmojiBtn.addEventListener('click', () => {
+            emojiModal.classList.add('hidden');
+        });
+
+        // Emoji selection
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('emoji-btn')) {
+                messageInput.value += e.target.textContent;
+                messageInput.dispatchEvent(new Event('input'));
+                emojiModal.classList.add('hidden');
+                messageInput.focus();
+            }
+        });
+
+        // Close emoji modal when clicking outside
+        emojiModal.addEventListener('click', (e) => {
+            if (e.target === emojiModal) {
+                emojiModal.classList.add('hidden');
+            }
+        });
+
+        // Drag and drop file upload
+        const dropArea = document.querySelector('.file-drop-area');
+        
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropArea.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, unhighlight, false);
+        });
+
+        function highlight(e) {
+            dropArea.classList.add('drag-over');
+        }
+
+        function unhighlight(e) {
+            dropArea.classList.remove('drag-over');
+        }
+
+        dropArea.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            fileInput.files = files;
+            fileInput.dispatchEvent(new Event('change'));
+        }
+
+        // Initialize chat
+        document.addEventListener('DOMContentLoaded', () => {
+            messageInput.focus();
+            scrollToBottom();
+        });
+
+        // Simulate periodic agent messages
+        setInterval(() => {
+            if (Math.random() < 0.1) { // 10% chance every 30 seconds
+                const proactiveMessages = [
+                    "Is there anything else I can help you with today?",
+                    "How has your experience been so far?",
+                    "Do you have any other questions about our vehicle rental services?"
+                ];
+                
+                const message = proactiveMessages[Math.floor(Math.random() * proactiveMessages.length)];
+                
+                setTimeout(() => {
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = 'flex items-start space-x-3 message-animate';
+                    messageDiv.innerHTML = `
+                        <img src="/placeholder.svg?height=32&width=32" alt="Agent" class="w-8 h-8 rounded-full flex-shrink-0 border border-gray-200">
+                        <div class="flex-1">
+                            <div class="agent-message rounded-lg p-3 max-w-md">
+                                <p class="text-sm">${message}</p>
+                            </div>
+                            <div class="flex items-center space-x-2 mt-1">
+                                <span class="text-xs text-brand-subtext">Sarah • ${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                                <i class="fas fa-check-double text-brand-primary text-xs"></i>
+                            </div>
+                        </div>
+                    `;
+                    messagesContainer.appendChild(messageDiv);
+                    scrollToBottom();
+                }, 1000);
+            }
+        }, 30000);
+    </script>
+</body>
+</html>
